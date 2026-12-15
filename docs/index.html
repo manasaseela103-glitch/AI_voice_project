@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171a36">
+
+    <title>VoiceMate AI - Personal Assistant</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">✦</div>
+            <h2>VoiceMate AI</h2>
+        </div>
+
+        <p class="menu-label">MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">⌂ Dashboard</a>
+            <a href="#assistant" class="nav-link">🎙 Voice Assistant</a>
+            <a href="#tasks" class="nav-link">☑ My Tasks</a>
+            <a href="#reminders" class="nav-link">◷ Reminders</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="mini-card">
+                <span>✧</span>
+                <h3>Your AI Companion</h3>
+                <p>Make your everyday work easier with voice commands.</p>
+            </div>
+
+            <p class="version">VoiceMate AI · Version 1.0</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div>
+                <p class="welcome-text">YOUR PERSONAL AI ASSISTANT</p>
+                <h1>Hello! Welcome Back 👋</h1>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">M</div>
+                <span>My Assistant</span>
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="dashboard-section">
+
+            <div class="hero-card">
+
+                <div class="hero-content">
+
+                    <span class="hero-tag">✦ SMART VOICE ASSISTANT</span>
+
+                    <h2>Your day, made<br>smarter with AI.</h2>
+
+                    <p>
+                        Speak naturally. Manage your tasks,
+                        set reminders and get answers instantly.
+                    </p>
+
+                    <button class="primary-btn"
+                        onclick="document.querySelector('#assistant').scrollIntoView({behavior:'smooth'})">
+                        Start Conversation →
+                    </button>
+
+                </div>
+
+                <div class="hero-illustration">🤖</div>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">☑</div>
+                    <p>Total Tasks</p>
+                    <h2 id="totalTasks">0</h2>
+                    <span>All your tasks</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <p>Completed</p>
+                    <h2 id="completedTasks">0</h2>
+                    <span>Tasks completed</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">◷</div>
+                    <p>Pending</p>
+                    <h2 id="pendingTasks">0</h2>
+                    <span>Tasks remaining</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">🔔</div>
+                    <p>Reminders</p>
+                    <h2 id="totalReminders">0</h2>
+                    <span>Saved reminders</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- VOICE ASSISTANT -->
+        <section id="assistant" class="assistant-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="welcome-text">INTERACT WITH AI</p>
+                    <h2>Voice Assistant</h2>
+                </div>
+
+                <span class="status-badge" id="assistantStatus">
+                    ● Ready
+                </span>
+
+            </div>
+
+
+            <div class="assistant-card">
+
+                <!-- MICROPHONE -->
+                <div class="voice-area">
+
+                    <div class="orb" id="voiceOrb">
+                        <div class="orb-inner">🎙️</div>
+                    </div>
+
+                    <h3 id="voiceTitle">How can I help you?</h3>
+
+                    <p id="voiceDescription">
+                        Click the microphone and speak your command.
+                    </p>
+
+                    <button
+                        class="mic-button"
+                        id="micButton"
+                        onclick="toggleListening()">
+                        🎙 Start Listening
+                    </button>
+
+                    <p class="voice-note">
+                        Or type your message below
+                    </p>
+
+                </div>
+
+
+                <!-- CHAT AREA -->
+                <div class="chat-area">
+
+                    <div class="chat-header">
+
+                        <div>
+                            <h3>Conversation</h3>
+                            <p>Your AI chat history</p>
+                        </div>
+
+                        <button class="clear-btn" onclick="clearChat()">
+                            Clear Chat
+                        </button>
+
+                    </div>
+
+
+                    <div class="chat-messages" id="chatMessages">
+
+                        <div class="message assistant-message">
+
+                            <div class="message-avatar">✦</div>
+
+                            <div class="message-content">
+
+                                <strong>VoiceMate</strong>
+
+                                <p>
+                                    Hello! I'm your personal AI assistant.
+                                    How can I help you today?
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CHAT INPUT -->
+                    <form class="chat-input" id="chatForm">
+
+                        <input
+                            type="text"
+                            id="userInput"
+                            placeholder="Type your message here..."
+                            autocomplete="off">
+
+                        <button type="submit">➤</button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <!-- SAMPLE COMMANDS -->
+            <div class="commands-card">
+
+                <h3>Try saying these commands</h3>
+
+                <div class="command-list">
+
+                    <button onclick="useCommand('Hello assistant')">
+                        👋 Hello assistant
+                    </button>
+
+                    <button onclick="useCommand('What is the time?')">
+                        🕒 Tell me the time
+                    </button>
+
+                    <button onclick="useCommand('What is today date?')">
+                        📅 Today's date
+                    </button>
+
+                    <button onclick="useCommand('How are you?')">
+                        💬 How are you?
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TASK MANAGEMENT -->
+        <section id="tasks" class="content-card">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="welcome-text">STAY ORGANIZED</p>
+                    <h2>My Tasks</h2>
+                </div>
+
+            </div>
+
+
+            <form id="taskForm" class="add-form">
+
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Enter a new task..."
+                    required>
+
+                <button type="submit" class="primary-btn">
+                    + Add Task
+                </button>
+
+            </form>
+
+
+            <div id="taskList" class="item-list">
+
+                <p class="empty-message">
+                    No tasks added yet. Add your first task!
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- REMINDERS -->
+        <section id="reminders" class="content-card">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="welcome-text">NEVER MISS A THING</p>
+                    <h2>My Reminders</h2>
+                </div>
+
+            </div>
+
+
+            <form id="reminderForm" class="add-form">
+
+                <input
+                    type="text"
+                    id="reminderInput"
+                    placeholder="Reminder description..."
+                    required>
+
+                <input
+                    type="datetime-local"
+                    id="reminderTime"
+                    required>
+
+                <button type="submit" class="primary-btn">
+                    + Add Reminder
+                </button>
+
+            </form>
+
+
+            <div id="reminderList" class="item-list">
+
+                <p class="empty-message">
+                    No reminders added yet.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <p>
+                © 2026 VoiceMate AI. Your smart personal assistant.
+            </p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- NOTIFICATION -->
+<div id="toast" class="toast"></div>
+
+
+<!-- JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>
